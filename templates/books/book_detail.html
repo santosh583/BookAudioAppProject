@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<h2>{{ book.title }}</h2>
+<p><strong>Author:</strong> {{ book.author }}</p>
+<p>{{ book.description }}</p>
+
+<form method="post" action="{% url 'read_book' book.id %}">
+    {% csrf_token %}
+    <button type="submit">Read Aloud</button>
+</form>
+
+{% if message %}
+<p>{{ message }}</p>
+{% endif %}
+{% endblock %}
